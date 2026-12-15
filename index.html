@@ -6,107 +6,158 @@
 <meta name="description" content="Descarga la guía semanal de Escuela Sabática del Pr. Rubén Casabona. Lecturas y videos de domingo a viernes.">
 <meta property="og:title" content="Puntos Ágape · Guías de Escuela Sabática">
 <meta property="og:image" content="https://cassben.github.io/estudioagape/logo.png">
-<link rel="icon" href="logo.png">
+<link id="icon" rel="icon" href="logo.png">
 <style>
-:root{--paper:#f8f6ef;--ink:#251f20;--muted:#635d57;--rule:#d6d0c4;--red:#9b183a;--yellow:#ffdc34}
+@font-face{font-family:"Agape Sans";font-style:normal;font-weight:500;src:url(fonts/AgapeSans-Medium.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Agape Sans";font-style:normal;font-weight:700;src:url(fonts/AgapeSans-Bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Agape Sans";font-style:normal;font-weight:900;src:url(fonts/AgapeSans-Black.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Noto Serif";font-style:italic;font-weight:400;src:url(fonts/NotoSerif-Italic.woff2) format("woff2");font-display:swap}
+:root{--paper:#f9f8f3;--ink:#201d1d;--muted:#5f5955;--line:#d6d2c9;--yellow:#ffd60a;--key:#831035;--accent:#831035}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-h1,h2,p,ol{margin:0}ol{padding:0;list-style:none}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 1rem/1.5 "Agape Sans",Arial,sans-serif;font-variant-numeric:lining-nums}
+h1,h2,p,ol,blockquote{margin:0}ol{padding:0;list-style:none}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
-a:hover,summary:hover{color:var(--red)}
-:focus-visible{outline:3px solid var(--red);outline-offset:4px}
-header,main,footer{width:min(100% - 40px,1080px);margin:auto}
-header,nav,.brand,.download,.actions,footer,summary,.issue,.days li,.day-link,#archive a{display:flex;align-items:center}
-header,footer,summary{justify-content:space-between}
+a:hover,summary:hover{color:var(--key)}
+:focus-visible{outline:3px solid var(--key);outline-offset:4px}
+header,main,footer{width:min(100% - 48px,1140px);margin:auto}
+header,nav,.brand,.download,.actions,footer,summary,.issue,.days li,.day-link,#archive a,.sample-label{display:flex;align-items:center}
+header,footer,summary,.sample-label{justify-content:space-between}
 header{padding:20px 0;border-bottom:2px solid;gap:12px}
-nav{gap:28px;font-size:.94rem;font-weight:600}
+nav{gap:26px;font-size:.92rem;font-weight:700}
 nav a{padding:.8em 0;text-decoration:none}
-.brand{text-decoration:none;gap:12px}
-.brand b,h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.04em;line-height:1.02}
-.brand b{font-size:clamp(1.7rem,3vw,2.25rem)}
-.brand span{display:block;color:var(--muted);font-size:.86rem}
-.feature{display:grid;grid-template-columns:minmax(0,1fr) 29%;align-items:center;gap:8%;padding:clamp(36px,5vw,64px) 3% clamp(38px,5vw,68px) 0}
-.issue,.series,summary,.meta,small,.day,footer{font-size:.86rem;font-variant-numeric:tabular-nums}
-.issue{font-weight:700;gap:12px;color:var(--red);margin-bottom:18px}
-.issue span{letter-spacing:.1em;text-transform:uppercase;font-size:.77rem}
-.issue span+span{border-left:1px solid;padding-left:12px}
+.brand{text-decoration:none;gap:11px}
+.brand b,h1,h2,.number b{font-weight:900;letter-spacing:-.035em;line-height:1.04}
+.brand b{font-size:clamp(1.5rem,2.35vw,2rem)}
+.brand span{display:block;color:var(--muted);font-size:.85rem}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) 39%;align-items:center;gap:5%;padding:36px 0 44px}
+.issue{color:var(--key);gap:22px;margin-bottom:22px}
+.number{border-right:1px solid var(--line);padding-right:22px;text-align:center}
+.eyebrow,summary,.day{font:600 .78rem/1.45 Menlo,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase}
+.number span{display:block;font-size:.65rem;letter-spacing:.12em}
+.number b{display:block;font-size:4.7rem;line-height:.97;color:var(--accent);letter-spacing:-.05em}
+.dates{font-size:clamp(1.05rem,1.8vw,1.36rem);font-weight:700;color:var(--ink);margin-top:4px}
 h1:focus{outline:none}
-h1{font-size:clamp(2.15rem,5.3vw,4.25rem);font-weight:500;text-wrap:balance;overflow-wrap:anywhere}
-.dates{margin:20px 0 6px;font-weight:650}
-.memory,.meta,.series,small,footer{color:var(--muted)}
-.actions{margin:28px 0 10px;gap:24px;font-weight:650}
+h1{font-size:clamp(2.45rem,4.35vw,3.58rem);overflow-wrap:anywhere;text-wrap:balance;line-height:1.06}
+mark{background:linear-gradient(transparent 12%,var(--yellow) 12% 94%,transparent 94%);color:var(--key);padding:0 .055em;margin:0 -.055em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.memory{margin-top:18px;color:var(--key);font:italic 1.12rem/1.4 "Noto Serif",Georgia,serif}
+.meta,.series,small,footer{color:var(--muted);font-size:.88rem}
+.actions{margin:28px 0 9px;gap:24px;font-weight:700}
 .actions a{padding:14px 0}
-.actions .download{background:var(--yellow);padding:15px 21px;gap:14px;text-decoration:none;border-radius:3px}
-.download:hover{color:var(--ink);background:#f4c814}
-.cover{display:block;background:white;box-shadow:1px 1px 2px #30261946,3px 3px white,4px 4px #c4bfb4,6px 6px white,7px 7px #d1cbbd,12px 16px 25px #372e201e}
-.cover img{display:block;width:100%;height:auto;border:1px solid #d4cec4}
-.lower{border-top:2px solid;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8%;padding:32px 0 60px}
-h2{font-size:1.95rem;letter-spacing:-.03em;margin:0 0 12px}
+.actions .download{background:var(--yellow);color:var(--ink);padding:15px 21px;gap:14px;text-decoration:none;border-radius:4px;font-weight:900}
+.download:hover{background:#f4c814}
+.cover{display:grid;place-items:center;padding:8% 0;position:relative;background:var(--accent);isolation:isolate;overflow:hidden}
+.cover:before,.cover:after{content:"";position:absolute;z-index:-1;border-radius:50%;height:165%;aspect-ratio:1;box-shadow:0 0 0 1px #fff2,0 0 0 30px #ffffff05,0 0 0 31px #fff2,0 0 0 64px #ffffff03,0 0 0 65px #fff2}
+.cover:before{right:51%;bottom:23%}
+.cover:after{left:45%;top:35%}
+.cover img{display:block;width:66%;height:auto;transform:rotate(3deg);box-shadow:1px 1px #ada694,3px 3px white,4px 4px #beb7ac,6px 6px white,10px 16px 25px #19061466}
+.about,.lower{border-top:2px solid;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:7%;padding:36px 0 44px}
+.about{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+h2{font-size:clamp(1.55rem,2.36vw,1.95rem);line-height:1.15;margin:0 0 12px}
+.about h2{max-width:13em}
+.intro{font-size:1.08rem;line-height:1.58;max-width:35em}
+.sample-label{color:var(--key);gap:14px}
+select,button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+select{font-size:.94rem;padding:10px 0;font-weight:700;color:var(--ink);min-height:44px}
+.steps{display:flex;border-bottom:1px solid var(--line)}
+.steps button{position:relative;padding:10px 0 12px;flex:1;text-align:left;font-weight:900;font-size:1.08rem}
+.steps span{color:var(--key);margin-right:8px}
+.steps button[aria-pressed=true]{color:var(--key)}
+.steps button:after{content:"";height:4px;background:var(--accent);position:absolute;left:0;right:0;bottom:-1px;transform-origin:left;transform:scaleX(0)}
+.steps button[aria-pressed=true]:after{transform:scaleX(1)}
+.steps button:hover{color:var(--key)}
+blockquote{font:italic 1.04rem/1.65 "Noto Serif",Georgia,serif;margin-top:16px}
+#meaning{display:block;margin:14px 0 5px;color:var(--key);font-size:.92rem;font-weight:700}
+#excerpt{margin-top:5px}
 .series{margin-bottom:18px}
-.days li{border-top:1px solid var(--rule);min-height:64px;gap:14px;padding:12px 0}
-.day{width:6.4em;flex:none}
-.day-link{flex:1;justify-content:space-between;gap:12px;font-weight:600;text-decoration:none}
-.day-link small,#archive small{display:block;font-weight:400;margin-top:2px}
-.day-link svg{flex:none;color:var(--red)}
-.days [aria-current] .day{font-weight:750;color:var(--red)}
+.days li{border-top:1px solid var(--line);min-height:62px;gap:14px}
+.day{width:9em;flex:none;letter-spacing:.015em;font-size:.74rem}
+.day-link{flex:1;justify-content:space-between;gap:12px;font-weight:700;text-decoration:none;padding:12px 0}
+.day-link small,#archive small{display:block;font-weight:500;margin-top:2px}
+.day-link svg{flex:none;color:var(--key)}
+.days [aria-current] .day{color:var(--key);text-decoration:underline 3px var(--yellow);text-underline-offset:4px}
 #archive{scroll-margin-top:20px}
-summary{cursor:pointer;color:var(--muted);border-bottom:1px solid var(--rule);padding:6px 0 12px}
+summary{cursor:pointer;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 0 12px;min-height:44px}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"+";font-size:1.3rem;line-height:1}
 details[open] summary:after{content:"−"}
 details+details{margin-top:14px}
-#archive a{text-decoration:none;border-bottom:1px solid var(--rule);gap:18px;padding:15px 0;align-items:flex-start}
-#archive b{font-weight:600}
-#archive a span{font:italic 1.5rem/1.1 Georgia,serif}
-#archive [aria-current]{color:var(--red)}
+#archive a{text-decoration:none;border-bottom:1px solid var(--line);gap:18px;padding:15px 0;align-items:flex-start}
+#archive a span{font-size:1.35rem;font-weight:900;line-height:1.1}
+#archive [aria-current]{color:var(--key)}
 #archive [aria-current] span{box-shadow:0 3px var(--yellow)}
 footer{border-top:1px solid var(--ink);padding:18px 0 38px;gap:16px;flex-wrap:wrap}
 footer a{padding:7px 0}
-@media(max-width:840px){
-.lower{display:block;padding:26px 0 36px}
-#archive{margin-top:36px}
-.feature{gap:6%;grid-template-columns:minmax(0,1fr) 30%}
+@media(prefers-reduced-motion:no-preference){
+@keyframes lift{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes leaf{from{opacity:.1;transform:translate(6%,10%) rotate(8deg)}}
+@keyframes underline{from{background-size:0% 100%}to{background-size:100% 100%}}
+mark{background-repeat:no-repeat;animation:underline .35s .12s ease-out backwards}
+.cover img{animation:leaf .45s ease-out;transition:transform .24s ease}
+.cover:hover img{transform:rotate(0) scale(1.025)}
+.steps button:after{transition:transform .2s ease-out}
+.feature,.reveal{animation:lift .25s ease-out}
 }
-@media(max-width:670px){
-header{padding:15px 0}
-.brand{gap:8px}.brand img{width:36px;height:36px}.brand span,.channel{display:none}
-nav{font-size:.88rem}
-.feature{padding:26px 0 28px;grid-template-columns:minmax(0,1fr) 24%;gap:0 14px}
+@media(max-width:900px){
+.feature{gap:4%;grid-template-columns:minmax(0,1fr) 38%;padding:30px 0}
+.lower,.about{gap:4%}
+.actions{gap:16px;font-size:.94rem}
+.actions .download{padding:14px}
+.number b{font-size:3.8rem}
+.cover img{width:77%}
+.about .intro{font-size:1rem}
+}
+@media(max-width:740px){
+header,main,footer{width:calc(100% - 36px)}
+header{padding:12px 0}
+.brand{gap:8px}.brand img{width:38px;height:38px}.brand span,.channel{display:none}
+nav{font-size:.9rem}
+.lower,.about{display:block;padding:25px 0 30px}
+#archive{margin-top:32px}
+.feature{padding:24px 0 28px;grid-template-columns:minmax(0,1fr) 34%;gap:0 16px}
 .copy{display:contents}
-.issue,.actions,.meta,.memory,.dates{grid-column:1/-1}
-h1{font-size:clamp(1.73rem,7.3vw,2.5rem);text-wrap:pretty}
-.cover{grid-area:2/2;margin-right:6px}
-.issue{gap:8px;margin-bottom:16px}.issue span{font-size:.69rem;letter-spacing:.07em}
-.issue span+span{padding-left:8px}
-.dates{margin:18px 0 3px}
-.memory,.dates{font-size:.94rem}
-.actions{gap:18px;margin:20px 0 9px;font-size:.95rem;flex-wrap:wrap}
-.actions .download{justify-content:center;flex:1;padding:14px 8px;gap:9px}
-.actions a{white-space:nowrap}
-h2{font-size:1.7rem}
-.day{width:5.4em;font-size:.79rem}.day span{display:block}
+.issue,h1,.memory{grid-column:1/-1}
+h1{font-size:clamp(1.9rem,8.4vw,3rem);text-wrap:balance}
+.cover{grid-area:4/2/6/3;align-self:stretch;margin-top:20px}
+.cover img{width:76%;max-width:110px}
+.issue{gap:15px;margin-bottom:14px}
+.number{padding-right:15px}
+.number b{font-size:3.25rem}
+.number span{font-size:.58rem}
+.memory{margin-top:12px;font-size:1rem}
+.actions{display:grid;gap:5px;align-self:end;margin:20px 0 0}
+.actions .download{justify-content:center;padding:14px 6px;gap:9px}
+.actions a{white-space:nowrap;text-align:center;padding:11px 0}
+.meta{align-self:start;text-align:center;font-size:.78rem}
+h2{font-size:1.55rem}
+.about h2{max-width:none}
+.sample-label{margin-top:12px}
+.steps button{font-size:1rem}
+.steps span{font-size:.68rem;margin-right:4px}
+.day{width:6em;font-size:.67rem;text-transform:none}.day span{display:block}
 .days li{gap:10px}
-.day-link{font-size:.94rem}
+.day-link{font-size:.95rem}
 .day-link small{font-size:.8rem}
 }
 @media(max-width:365px){
 header,main,footer{width:calc(100% - 28px)}
-.brand b{font-size:1.4rem}.brand img{width:30px;height:30px}
-.issue{flex-wrap:wrap}
-.actions{gap:10px;font-size:.88rem}
+.brand b{font-size:1.3rem}.brand img{width:30px;height:30px}
+.actions{font-size:.86rem}
+.eyebrow{font-size:.65rem}
 }
-[hidden]{display:none}</style>
+html[data-q="1"]{--accent:#831035;--key:#831035}html[data-q="2"]{--accent:#3c8c8a;--key:#153231}html[data-q="3"]{--accent:#146eaa;--key:#09324e}html[data-q="4"]{--accent:#694899;--key:#36254f}[hidden]{display:none}</style>
 </head><body>
 <header>
-<a class="brand" href="./"><img src="logo.png" alt="" width="48" height="48"><div><b>Puntos Ágape</b><span>Escuela Sabática · Pr. Rubén Casabona</span></div></a>
+<a class="brand" href="./"><img id="logo" alt="" width="52" height="52"><div><b>Puntos Ágape</b><span>Escuela Sabática · Pr. Rubén Casabona</span></div></a>
 <nav aria-label="Principal"><a href="#archive">Archivo ↓</a><a class="channel" href="https://www.youtube.com/@EstudioAgape">YouTube ↗</a></nav>
 </header>
 <main>
 <section class="feature" id="feature" hidden aria-labelledby="title">
 <div class="copy">
-<p class="issue"><span id="status"></span><span id="num"></span></p>
+<div class="issue">
+<div class="number"><span class="eyebrow">Lección</span><b id="num"></b></div>
+<div><p id="status" class="eyebrow"></p><p class="dates" id="dates"></p></div>
+</div>
 <h1 id="title" tabindex="-1"></h1>
-<p class="dates" id="dates"></p>
 <p class="memory" id="memory"></p>
 <div class="actions">
 <a class="download" id="download" download>Descargar PDF
@@ -116,6 +167,24 @@ header,main,footer{width:calc(100% - 28px)}
 <p class="meta" id="size"></p>
 </div>
 <a id="preview" class="cover" aria-label="Abrir la guía en PDF"><img id="cover" width="612" height="792" alt=""></a>
+</section>
+<section class="about" aria-labelledby="what">
+<div>
+<h2 id="what">¿Qué son los Puntos Ágape?</h2>
+<p class="intro">Un estudio bíblico breve y profundo, centrado en el amor de Dios. De domingo a viernes, una página al día te guía en tres pasos para entender el pasaje, llevarlo al corazón y ponerlo en práctica.</p>
+</div>
+<div id="example" hidden>
+<div class="sample-label"><label class="eyebrow" for="sample-day">En la guía</label><select id="sample-day" aria-label="Día de estudio"></select></div>
+<div class="steps" role="group" aria-label="Tres pasos para estudiar">
+<button type="button" data-meaning="Lo que enseña el texto" aria-controls="example-text"><span class="eyebrow">01</span>Saber</button>
+<button type="button" data-meaning="Lo que toca el corazón" aria-controls="example-text"><span class="eyebrow">02</span>Sentir</button>
+<button type="button" data-meaning="Un paso para hoy" aria-controls="example-text"><span class="eyebrow">03</span>Hacer</button>
+</div>
+<div id="example-text" aria-live="polite" aria-atomic="true">
+<p id="meaning"></p>
+<blockquote id="excerpt"></blockquote>
+</div>
+</div>
 </section>
 <div class="lower">
 <section id="study" hidden>
@@ -130,7 +199,7 @@ header,main,footer{width:calc(100% - 28px)}
 </main>
 <footer><span>Estudio Ágape · Pr. Rubén Casabona</span><a href="https://www.youtube.com/@EstudioAgape">Estudio Ágape en YouTube ↗</a></footer>
 <template id="play"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M10 7.5v9l7-4.5z" fill="currentColor"/></svg></template>
-<script type="application/json" id="data">[{"lesson":2,"title":"El ABC de las Profecías Apocalípticas (Dan. 2 y 7)","series":"Grandes Profecías Apocalípticas","quarter":"Primer trimestre 2027","qn":1,"year":2027,"start":"2027-01-03","dates":"3–8 de enero de 2027","memory_ref":"Dan. 7:27","days":[{"title":"Dos Visiones Paralelas","ref":"Daniel 2:38","video":"v7Wb-2FnFEM","release":"2027-01-02T16:00"},{"title":"La Cuarta Bestia","ref":"Daniel 7:7","video":"j9qsTpRITdo","release":"2027-01-03T16:00"},{"title":"El Cuerno Pequeño, Parte 1","ref":"Daniel 7:8","video":"FDaZuiISCZE","release":"2027-01-04T16:00"},{"title":"El Cuerno Pequeño, Parte 2","ref":"Daniel 7:25","video":"ZOwYfg4pSNc","release":"2027-01-05T16:00"},{"title":"La Primera Profecía Apocalíptica Acerca del Tiempo","ref":"Apocalipsis 12:6","video":"bpzIPZ47Q90","release":"2027-01-06T16:00"},{"title":"El ABC de las Profecías Apocalípticas","ref":"Daniel 7:27","video":"j5ht-S76fdw","release":"2027-01-07T16:00"}],"key":"2027-1T-leccion-02","end":"2027-01-09","kb":372},{"lesson":1,"title":"La Interpretación de las Profecías Apocalípticas","series":"Grandes Profecías Apocalípticas","quarter":"Primer trimestre 2027","qn":1,"year":2027,"start":"2026-12-27","dates":"27 dic. 2026 – 1 ene. 2027","memory_ref":"Dan. 2:27-28","days":[{"title":"Resumen Histórico","ref":"Daniel 2:22","video":"byEjeYcXaqg","release":"2026-12-26T16:00"},{"title":"El Método de Interpretación Empleado por Jesús","ref":"Lucas 21:28","video":"l2yR6MNRiME","release":"2026-12-27T16:00"},{"title":"La Interpretación de los Símbolos","ref":"Daniel 7:16","video":"GuLdy8g0Zq4","release":"2026-12-28T16:00"},{"title":"La Opinión de Pablo Acerca de la Profecía","ref":"2 Tesalonicenses 2:16-17","video":"aX6YxAmn8yQ","release":"2026-12-29T16:00"},{"title":"La Interpretación Centrada en Cristo","ref":"Daniel 12:1","video":"BmIWQozjgaw","release":"2026-12-30T16:00"},{"title":"La Interpretación de las Profecías Apocalípticas","ref":"Daniel 2:27-28","video":"imIbDXCmJP4","release":"2026-12-31T16:00"}],"key":"2027-1T-leccion-01","end":"2027-01-02","kb":375}]</script>
+<script type="application/json" id="data">[{"lesson":2,"title":"El ABC de las Profecías Apocalípticas (Dan. 2 y 7)","series":"Grandes Profecías Apocalípticas","quarter":"Primer trimestre 2027","qn":1,"year":2027,"start":"2027-01-03","dates":"3–8 de enero de 2027","memory_ref":"Dan. 7:27","highlight":"ABC","days":[{"title":"Dos Visiones Paralelas","ref":"Daniel 2:38","steps":["En Daniel 2, una estatua de oro, plata, bronce, hierro y barro. En Daniel 7, cuatro bestias que salen del mar.","El rey vio metales preciosos; desde el cielo, esos mismos imperios eran bestias que devoran. Dios repitió la historia como un padre que explica algo importante, para que no te quede duda.","Cuando escuches una noticia que te inquiete, haz una pausa. Di en voz baja: «Dios ya me contó cómo termina». Sigue con tu día, con la mente en paz."],"video":"v7Wb-2FnFEM","release":"2027-01-02T16:00"},{"title":"La Cuarta Bestia","ref":"Daniel 7:7","steps":["La cuarta bestia corresponde a las piernas de hierro de Daniel 2: Roma.","Lo que parecía más fuerte terminó siendo lo más frágil. Lo que hoy te asusta es real, y aun así cabe en la historia que Dios sostiene. Él ve los bordes de tu tormenta mejor que tú.","Piensa en la situación que parece más grande que tú. Cuando venga a tu mente, dile: «Tú ves el borde de esto». Sigue adelante, acompañado."],"video":"j9qsTpRITdo","release":"2027-01-03T16:00"},{"title":"El Cuerno Pequeño, Parte 1","ref":"Daniel 7:8","steps":["Entre los diez cuernos surge un cuerno pequeño que crece más que los demás.","El cuerno pequeño, siendo humano, quiso subir hasta el lugar de Dios. Jesús, siendo Dios, bajó hasta nuestro lugar. No necesitas gritar para que te escuche, ni hacerte grande para que te reciba.","Busca un momento de silencio, en el auto o caminando. Dile a Jesús: «Quiero escuchar tu voz». Deja que el silencio haga su parte."],"video":"FDaZuiISCZE","release":"2027-01-04T16:00"},{"title":"El Cuerno Pequeño, Parte 2","ref":"Daniel 7:25","steps":["El cuerno pequeño habla contra Dios, persigue a los fieles y pretende cambiar los tiempos y la ley.","El sábado nació antes del pecado, antes de una nación y de cualquier templo. Un día por semana en que Dios te dice: «Descansa. Yo sostengo el mundo». Lo que él bendijo sigue bendecido.","Cuando mires la hora en tu teléfono, recuerda que tu tiempo es un regalo. Dale gracias a Dios por una hora de este día. Piensa en el próximo sábado como una cita con él."],"video":"ZOwYfg4pSNc","release":"2027-01-05T16:00"},{"title":"La Primera Profecía Apocalíptica Acerca del Tiempo","ref":"Apocalipsis 12:6","steps":["«Tiempo, y tiempos, y medio tiempo» son tres años y medio: mil doscientos sesenta días.","El desierto es real: escasez, soledad y peligro. Aun allí, Dios ya preparó un lugar. Él llegó antes. Durante los siglos más oscuros, su pueblo nunca dejó de ser alimentado.","Antes de dormir, cuéntale a Dios en una frase cuál es tu desierto. Termina diciéndole: «Gracias porque ya preparaste un lugar para mí aquí». Descansa en que él cuenta los días."],"video":"bpzIPZ47Q90","release":"2027-01-06T16:00"},{"title":"El ABC de las Profecías Apocalípticas","ref":"Daniel 7:27","steps":["Dos visiones paralelas que cuentan la misma historia.","Los santos no conquistan el Reino ni lo ganan en una batalla: lo reciben como herencia. No necesitas abrirte paso a codazos. Dios ya decidió dártelo.","Repite estas palabras: «reino es reino eterno». Llévalas contigo mientras terminas tus tareas. Deja que te recuerden a quién perteneces."],"video":"j5ht-S76fdw","release":"2027-01-07T16:00"}],"key":"2027-1T-leccion-02","end":"2027-01-09","kb":372},{"lesson":1,"title":"La Interpretación de las Profecías Apocalípticas","series":"Grandes Profecías Apocalípticas","quarter":"Primer trimestre 2027","qn":1,"year":2027,"start":"2026-12-27","dates":"27 dic. 2026 – 1 ene. 2027","memory_ref":"Dan. 2:27-28","highlight":"Profecías","days":[{"title":"Resumen Histórico","ref":"Daniel 2:22","steps":["Nabucodonosor soñó con una estatua de oro, plata, bronce, hierro y barro. Dios le reveló a Daniel el misterio.","Dios no tenía obligación de explicarle el futuro a un rey pagano ni a cuatro jóvenes cautivos. Lo hizo porque quería ser conocido. Cada vez que revela algo, te invita a confiar en él.","Cuando algo te inquiete, dile a Dios: «Señor, esto está oscuro para mí, y tú lo ves claro». Hazlo en el carro, en una fila o caminando. Recuerda que una oración corta también llega a él."],"video":"byEjeYcXaqg","release":"2026-12-26T16:00"},{"title":"El Método de Interpretación Empleado por Jesús","ref":"Lucas 21:28","steps":["Antes de la cruz, los discípulos preguntaron cuál sería la señal de su venida.","Jesús anuncia lo que viene porque quiere que sus amigos sigan confiando cuando llegue. Un amigo te avisa porque le importa lo que te pase. Así habla Jesús.","Cuando una noticia te inquiete, levanta la cabeza por un momento y mira hacia arriba. Deja que ese gesto te recuerde que tu redención está cerca. Recuerda que redención quiere decir rescate: lo que viene termina en libertad."],"video":"l2yR6MNRiME","release":"2026-12-27T16:00"},{"title":"La Interpretación de los Símbolos","ref":"Daniel 7:16","steps":["Daniel vio cuatro bestias que subían del mar. Se acercó, preguntó y recibió respuesta: son cuatro reyes.","Dios se acerca a nuestra manera de pensar, usa imágenes que podemos recordar y responde cuando preguntamos. Jesús es la explicación más completa que Dios ha dado de sí mismo (Juan 1:18).","Mientras vas de un lugar a otro, hazle a Dios una pregunta que has guardado por mucho tiempo. Dísela con tus propias palabras, como hizo Daniel. Él recibe tus preguntas con la paciencia de un buen padre."],"video":"GuLdy8g0Zq4","release":"2026-12-28T16:00"},{"title":"La Opinión de Pablo Acerca de la Profecía","ref":"2 Tesalonicenses 2:16-17","steps":["Circulaban mensajes, incluso una carta falsa de Pablo, que anunciaban que el día del Señor estaba encima.","La batalla final está en las manos de Cristo, y él ya sabe cómo termina. La esperanza del creyente descansa en lo que Dios dio porque quiso.","Antes de reenviar un mensaje que despierta miedo, haz una pausa. Piensa en alguien que esté preocupado. Envíale otro tipo de mensaje: dile que estás orando por él y que Dios no lo ha soltado."],"video":"aX6YxAmn8yQ","release":"2026-12-29T16:00"},{"title":"La Interpretación Centrada en Cristo","ref":"Daniel 12:1","steps":["La última visión de Daniel llega a un tiempo de angustia como nunca hubo. Justo ahí aparece Miguel.","En el momento más difícil de la historia, Daniel ve a Cristo de pie, a favor de los suyos. Así te mira Jesús: como un abogado mira a quien defiende (1 Juan 2:1).","Antes de que termine el año, llama o escribe a alguien que haya estado de tu parte durante estos meses. Dale las gracias. Mientras lo haces, recuerda que Jesús también está de tu parte."],"video":"BmIWQozjgaw","release":"2026-12-30T16:00"},{"title":"La Interpretación de las Profecías Apocalípticas","ref":"Daniel 2:27-28","steps":["Esta semana vimos cómo la Biblia nos enseña a leer la profecía, de la estatua de Daniel a Cristo de pie a favor de su pueblo.","El Dios que conoce el final de la historia se acerca para acompañarte en el comienzo de este año. Tus propósitos ahora nacen desde un lugar distinto: ya eres conocido, acompañado y amado.","Antes de pensar en tus propósitos, repite: «Cristo en vosotros, la esperanza de gloria». Dilo en voz baja cuando empieces una tarea. Repítelo cuando una meta te pese, para recordar desde dónde empiezas."],"video":"imIbDXCmJP4","release":"2026-12-31T16:00"}],"key":"2027-1T-leccion-01","end":"2027-01-02","kb":375}]</script>
 <script>
 const rows = JSON.parse(document.querySelector('#data').textContent);
 const byId = id => document.getElementById(id);
@@ -147,13 +216,45 @@ function selectLesson(today, hash) {
     r.start > today ? 'Próximamente' : 'Archivo';
   return {r,label};
 }
+function heading(r) {
+  const title = byId('title');
+  const index = r.highlight ? r.title.toLocaleLowerCase('es').indexOf(r.highlight.toLocaleLowerCase('es')) : -1;
+  if(index < 0) {
+    title.textContent = r.title;
+    return;
+  }
+  const mark = document.createElement('mark');
+  const end = index + r.highlight.length;
+  mark.textContent = r.title.slice(index,end);
+  const tail = r.title.slice(end).replace(/\([^()]{1,16}\)$/,ref=>ref.replaceAll(' ','\u00a0'));
+  title.replaceChildren(r.title.slice(0,index),mark,tail);
+}
+const buttons = [...document.querySelectorAll('.steps button')];
+const sampleDay = byId('sample-day');
+let selectedStep = 0;
+let studies;
+function reveal(index) {
+  selectedStep = index;
+  const day = studies[sampleDay.selectedIndex];
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+  byId('meaning').textContent = buttons[index].dataset.meaning + ' · ' + day.ref;
+  const excerpt = document.createElement('span');
+  excerpt.textContent = day.steps[index];
+  byId('excerpt').replaceChildren(excerpt);
+  excerpt.style.display = 'block';
+  excerpt.className = 'reveal';
+}
+buttons.forEach((button,i)=>button.onclick=()=>reveal(i));
+sampleDay.onchange = ()=>reveal(selectedStep);
 function display(now, hash) {
   const today = now.slice(0,10);
   const {r,label} = selectLesson(today,hash);
   const pdf = 'puntos/' + r.key + '.pdf';
   byId('status').textContent = label;
-  byId('num').textContent = 'Lección ' + String(r.lesson).padStart(2,'0');
-  byId('title').textContent = r.title.replace(/\([^()]+\)$/, s=>s.replaceAll(' ','\u00a0'));
+  document.documentElement.dataset.q = r.qn;
+  byId('logo').src = byId('icon').href = 'logo-'+r.qn+'.png';
+  byId('num').textContent = r.lesson;
+  heading(r);
   byId('dates').textContent = r.dates;
   byId('memory').textContent = r.memory_ref ? 'Para memorizar · ' + r.memory_ref : '';
   byId('size').textContent = 'Guía gratuita · ' + (r.days?.length === 6 ? '7 páginas · ' : '') + r.kb + ' KB';
@@ -167,6 +268,8 @@ function display(now, hash) {
     else a.removeAttribute('aria-current');
   }
   const days = byId('days');
+  sampleDay.replaceChildren();
+  studies = r.days || [];
   days.replaceChildren();
   for(const [i,d] of (r.days || []).entries()) {
     const date = new Date(Date.parse(r.start) + i*86400000);
@@ -179,6 +282,8 @@ function display(now, hash) {
     const number = document.createElement('span');
     number.textContent = date.getUTCDate();
     stamp.append(weekday[0].toUpperCase()+weekday.slice(1)+' ',number);
+    sampleDay.add(new Option(stamp.textContent, i));
+    if(stamp.dateTime <= today) sampleDay.selectedIndex = i;
     if(stamp.dateTime === today) row.setAttribute('aria-current','date');
     const live = d.video && d.release <= now;
     const entry = document.createElement(live?'a':'div');
@@ -198,6 +303,9 @@ function display(now, hash) {
     days.append(row);
   }
   byId('study').hidden = !days.children.length;
+  const ready = studies.length && studies.every(day=>day.steps?.length === 3);
+  byId('example').hidden = !ready;
+  if(ready) reveal(0);
   byId('feature').hidden = false;
 }
 let last;
