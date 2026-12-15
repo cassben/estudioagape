@@ -6,7 +6,95 @@
   "quarter": "Primer trimestre 2027",
   "qn": 1,
   "year": 2027,
-  "dates": "Domingo 27 de diciembre – Viernes 1 de enero",
-  "memory_ref": "Dan. 2:27-28"
+  "start": "2026-12-27",
+  "dates": "27 dic. 2026 – 1 ene. 2027",
+  "memory_ref": "Dan. 2:27-28",
+  "days": [
+   {
+    "title": "Resumen Histórico",
+    "ref": "Daniel 2:22",
+    "video": "byEjeYcXaqg",
+    "release": "2026-12-26T16:00"
+   },
+   {
+    "title": "El Método de Interpretación Empleado por Jesús",
+    "ref": "Lucas 21:28",
+    "video": "l2yR6MNRiME",
+    "release": "2026-12-27T16:00"
+   },
+   {
+    "title": "La Interpretación de los Símbolos",
+    "ref": "Daniel 7:16",
+    "video": "GuLdy8g0Zq4",
+    "release": "2026-12-28T16:00"
+   },
+   {
+    "title": "La Opinión de Pablo Acerca de la Profecía",
+    "ref": "2 Tesalonicenses 2:16-17",
+    "video": "aX6YxAmn8yQ",
+    "release": "2026-12-29T16:00"
+   },
+   {
+    "title": "La Interpretación Centrada en Cristo",
+    "ref": "Daniel 12:1",
+    "video": "BmIWQozjgaw",
+    "release": "2026-12-30T16:00"
+   },
+   {
+    "title": "La Interpretación de las Profecías Apocalípticas",
+    "ref": "Daniel 2:27-28",
+    "video": "imIbDXCmJP4",
+    "release": "2026-12-31T16:00"
+   }
+  ]
+ },
+ "2027-1T-leccion-02": {
+  "lesson": 2,
+  "title": "El ABC de las Profecías Apocalípticas (Dan. 2 y 7)",
+  "series": "Grandes Profecías Apocalípticas",
+  "quarter": "Primer trimestre 2027",
+  "qn": 1,
+  "year": 2027,
+  "start": "2027-01-03",
+  "dates": "3–8 de enero de 2027",
+  "memory_ref": "Dan. 7:27",
+  "days": [
+   {
+    "title": "Dos Visiones Paralelas",
+    "ref": "Daniel 2:38",
+    "video": "v7Wb-2FnFEM",
+    "release": "2027-01-02T16:00"
+   },
+   {
+    "title": "La Cuarta Bestia",
+    "ref": "Daniel 7:7",
+    "video": "j9qsTpRITdo",
+    "release": "2027-01-03T16:00"
+   },
+   {
+    "title": "El Cuerno Pequeño, Parte 1",
+    "ref": "Daniel 7:8",
+    "video": "FDaZuiISCZE",
+    "release": "2027-01-04T16:00"
+   },
+   {
+    "title": "El Cuerno Pequeño, Parte 2",
+    "ref": "Daniel 7:25",
+    "video": "ZOwYfg4pSNc",
+    "release": "2027-01-05T16:00"
+   },
+   {
+    "title": "La Primera Profecía Apocalíptica Acerca del Tiempo",
+    "ref": "Apocalipsis 12:6",
+    "video": "bpzIPZ47Q90",
+    "release": "2027-01-06T16:00"
+   },
+   {
+    "title": "El ABC de las Profecías Apocalípticas",
+    "ref": "Daniel 7:27",
+    "video": "j5ht-S76fdw",
+    "release": "2027-01-07T16:00"
+   }
+  ]
  }
 }
