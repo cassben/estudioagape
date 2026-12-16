@@ -169,21 +169,22 @@ footer{justify-content:space-between}
 .hero>*:not(.bg){max-width:none;margin-left:22px;margin-right:22px}.hero .lock{margin-top:-58px}.hero .go{margin-bottom:26px}.hero .go a{flex:1 1 100%;justify-content:center}}
 @media(prefers-reduced-motion:no-preference){
 @keyframes settle{from{transform:scale(1.07)}}
-@keyframes tile{from{opacity:.1;transform:translate(-10%,8%) rotate(-9deg)}}
 .hero .bg{animation:settle 1.4s cubic-bezier(.2,.7,.2,1);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .hero:hover .bg{transform:scale(1.025)}
-.hero .sq{transform:rotate(-3deg);animation:tile .5s ease-out;transition:transform .24s ease}
-.hero:hover .sq{transform:rotate(0) scale(1.03)}
+.hero .sq{animation:lift .5s ease-out backwards;transition:transform .3s ease}
+.hero:hover .sq{transform:scale(1.03)}
 .hero .lock div,.hero .lead,.hero .agape,.hero .go{animation:lift .4s ease-out backwards}
 .hero .lock div{animation-delay:.12s}.hero .lead{animation-delay:.2s}.hero .agape{animation-delay:.28s}.hero .go{animation-delay:.36s}
 .hero .go a{transition:transform .18s,box-shadow .18s,filter .18s}
 .hero .go a:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.28);filter:brightness(.97)}
 .ep svg,.social a{transition:color .18s,transform .18s}
 .ep:hover svg,.social a:hover{transform:translateY(-2px)}
-#archive a span,#archive a b,.day-link b,.day-link svg{transition:transform .2s ease-out,color .2s}
+#archive a span,#archive a b,.day-link>span,.day-link svg{transition:transform .2s ease-out,color .2s}
 #archive a:hover span{transform:translateX(3px) rotate(-4deg)}
-#archive a:hover b,.day-link:hover b{transform:translateX(4px)}
+#archive a:hover b,a.day-link:hover>span{transform:translateX(4px)}
 .day-link:hover svg{transform:scale(1.14)}
+.pre{opacity:0;transform:translateY(12px)}
+.pre.in{opacity:1;transform:none;transition:opacity .5s ease-out,transform .5s ease-out;transition-delay:calc(var(--i,0)*70ms)}
 }
 html[data-q="1"]{--accent:#831035;--key:#831035}html[data-q="2"]{--accent:#3c8c8a;--key:#153231}html[data-q="3"]{--accent:#146eaa;--key:#09324e}html[data-q="4"]{--accent:#694899;--key:#36254f}[hidden]{display:none}</style>
 </head><body>
@@ -257,6 +258,15 @@ const byId = id => document.getElementById(id);
 const clock = new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Detroit',
   year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
 const dayFormat = new Intl.DateTimeFormat('es', {weekday:'long',day:'numeric',timeZone:'UTC'});
+// Rows rise in when they scroll into view (Estudio diario, Todas las guías). No JS or reduced motion: shown as is.
+const seen = 'IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches
+  ? new IntersectionObserver(entries=>entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); seen.unobserve(e.target); }
+    }), {rootMargin:'0px 0px -6% 0px'}) : null;
+function appear(items) {
+  if(!seen) return;
+  [...items].forEach((el,i)=>{ el.classList.add('pre'); el.style.setProperty('--i', i); seen.observe(el); });
+}
 function selectLesson(today, hash) {
   const direct = rows.find(r => r.key === hash);
   const current = rows.find(r => r.start <= today && today <= r.end);
@@ -354,6 +364,7 @@ function display(now, hash) {
     days.append(row);
   }
   byId('study').hidden = !days.children.length;
+  appear([...document.querySelectorAll('#study>h2,#study>.series'), ...days.children]);
   const ready = studies.length && studies.every(day=>day.steps?.length === 3);
   byId('example').hidden = !ready;
   if(ready) reveal(0);
@@ -374,6 +385,7 @@ function update(navigate=false) {
   }
 }
 update();
+appear(document.querySelectorAll('#archive>h2,#archive summary,#archive li'));
 for(const group of document.querySelectorAll('details')) {
   group.open = !!group.querySelector('[aria-current]');
 }
