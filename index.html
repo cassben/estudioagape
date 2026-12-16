@@ -2,7 +2,7 @@
 <html lang="es"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Puntos Ágape · Guías de Escuela Sabática</title>
+<title>Estudio Ágape · Escuela Sabática en 3 minutos · Puntos Ágape</title>
 <meta name="description" content="Descarga la guía semanal de Escuela Sabática del Pr. Rubén Casabona. Lecturas y videos de domingo a viernes.">
 <meta property="og:title" content="Puntos Ágape · Guías de Escuela Sabática">
 <meta property="og:image" content="https://cassben.github.io/estudioagape/logo.png">
@@ -144,13 +144,64 @@ header,main,footer{width:calc(100% - 28px)}
 .actions{font-size:.86rem}
 .eyebrow{font-size:.65rem}
 }
+
+.ep{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.hero{position:relative;margin:22px 0 8px;border-radius:24px;overflow:hidden;color:#fff;background:#1a1530;min-height:clamp(420px,44vw,520px);display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,4.5vw,56px)}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.hero>*:not(.bg){position:relative;max-width:min(560px,52%)}
+.hero .lock{display:flex;align-items:center;gap:20px;margin-bottom:22px}
+.hero .sq{width:clamp(96px,10vw,132px);height:auto;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero .lock b{display:block;font-weight:700;font-size:clamp(1.35rem,2.3vw,1.9rem);letter-spacing:-.01em}
+.hero .lock span{display:block;font-weight:500;font-size:clamp(1rem,1.5vw,1.2rem);color:rgba(255,255,255,.85);margin-top:2px}
+.hero .lead{margin:0;font-size:clamp(1rem,1.3vw,1.1rem);color:rgba(255,255,255,.9)}
+.hero .agape{margin:.8em 0 0;font-family:"Noto Serif",Georgia,serif;font-style:italic;color:rgba(255,255,255,.75)}
+.hero .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero .go a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 20px}
+.hero .go a.main{background:#fff;color:#831035}
+.hero .go a.guide{background:var(--yellow);color:#201d1d}
+.hero .go svg{width:18px;height:18px}
+footer{justify-content:space-between}
+.social{display:flex;gap:18px;align-items:center}
+.social a{display:inline-flex;color:var(--ink);padding:.3em 0}
+.ep:hover,.social a:hover{color:var(--accent)}
+@media(max-width:700px){.hero{padding:0;min-height:0;background:linear-gradient(180deg,#2a1638,#14172e)}
+.hero .bg{position:relative;height:300px;object-position:86% 30%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.hero>*:not(.bg){max-width:none;margin-left:22px;margin-right:22px}.hero .lock{margin-top:-58px}.hero .go{margin-bottom:26px}.hero .go a{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes settle{from{transform:scale(1.07)}}
+@keyframes tile{from{opacity:.1;transform:translate(-10%,8%) rotate(-9deg)}}
+.hero .bg{animation:settle 1.4s cubic-bezier(.2,.7,.2,1);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.hero:hover .bg{transform:scale(1.025)}
+.hero .sq{transform:rotate(-3deg);animation:tile .5s ease-out;transition:transform .24s ease}
+.hero:hover .sq{transform:rotate(0) scale(1.03)}
+.hero .lock div,.hero .lead,.hero .agape,.hero .go{animation:lift .4s ease-out backwards}
+.hero .lock div{animation-delay:.12s}.hero .lead{animation-delay:.2s}.hero .agape{animation-delay:.28s}.hero .go{animation-delay:.36s}
+.hero .go a{transition:transform .18s,box-shadow .18s,filter .18s}
+.hero .go a:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.28);filter:brightness(.97)}
+.ep svg,.social a{transition:color .18s,transform .18s}
+.ep:hover svg,.social a:hover{transform:translateY(-2px)}
+#archive a span,#archive a b,.day-link b,.day-link svg{transition:transform .2s ease-out,color .2s}
+#archive a:hover span{transform:translateX(3px) rotate(-4deg)}
+#archive a:hover b,.day-link:hover b{transform:translateX(4px)}
+.day-link:hover svg{transform:scale(1.14)}
+}
 html[data-q="1"]{--accent:#831035;--key:#831035}html[data-q="2"]{--accent:#3c8c8a;--key:#153231}html[data-q="3"]{--accent:#146eaa;--key:#09324e}html[data-q="4"]{--accent:#694899;--key:#36254f}[hidden]{display:none}</style>
 </head><body>
 <header>
-<a class="brand" href="./"><img id="logo" alt="" width="52" height="52"><div><b>Puntos Ágape</b><span>Escuela Sabática · Pr. Rubén Casabona</span></div></a>
-<nav aria-label="Principal"><a href="#archive">Archivo ↓</a><a class="channel" href="https://www.youtube.com/@EstudioAgape">YouTube ↗</a></nav>
+<a class="brand" href="./"><img id="logo" alt="" width="52" height="52"><div><b>Estudio Ágape</b><span>Puntos Ágape · Escuela Sabática</span></div></a>
+<nav aria-label="Principal"><a class="ep" href="#archive"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/><path d="M8 7h7M8 11h5"/></svg>Todas las guías</a><a class="channel ep" href="https://www.youtube.com/@EstudioAgape"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>Episodios</a></nav>
 </header>
 <main>
+<section class="hero" aria-labelledby="hero-name">
+<img class="bg" src="hero.jpg" alt="" width="2400" height="1000">
+<div class="lock">
+<img class="sq" src="logo_square.png" alt="Estudio Ágape" width="132" height="132">
+<div><b id="hero-name">Pr. Rubén Casabona</b><span>Reflexionando sobre el amor de Dios</span></div>
+</div>
+<p class="lead">La Escuela Sabática en 3 minutos al día. De domingo a viernes, una reflexión breve sobre la lección para descubrir el amor de Dios y vivirlo hoy.</p>
+<p class="agape">Ágape es el amor de la cruz: da el primer paso, perdona y transforma. Ese amor recorre cada lección, cada profecía y cada doctrina.</p>
+<div class="go"><a class="main" href="https://www.youtube.com/@EstudioAgape/videos"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>Ver el episodio de hoy</a><a class="guide" href="#feature">Guía de esta semana ↓</a></div>
+</section>
 <section class="feature" id="feature" hidden aria-labelledby="title">
 <div class="copy">
 <div class="issue">
@@ -192,12 +243,12 @@ html[data-q="1"]{--accent:#831035;--key:#831035}html[data-q="2"]{--accent:#3c8c8
 <ol class="days" id="days"></ol>
 </section>
 <section id="archive">
-<h2>Archivo de guías</h2>
+<h2>Todas las guías</h2>
 <details open><summary>Primer trimestre 2027</summary><ol><li id="2027-1T-leccion-02"><a href="puntos/2027-1T-leccion-02.pdf"><span>02</span><b>El ABC de las Profecías Apocalípticas (Dan. 2 y 7)<small>3–8 de enero de 2027</small></b></a></li><li id="2027-1T-leccion-01"><a href="puntos/2027-1T-leccion-01.pdf"><span>01</span><b>La Interpretación de las Profecías Apocalípticas<small>27 dic. 2026 – 1 ene. 2027</small></b></a></li></ol></details>
 </section>
 </div>
 </main>
-<footer><span>Estudio Ágape · Pr. Rubén Casabona</span><a href="https://www.youtube.com/@EstudioAgape">Estudio Ágape en YouTube ↗</a></footer>
+<footer><span>© Estudio Ágape · Pr. Rubén Casabona</span><nav class="social" aria-label="Redes"><a href="https://www.youtube.com/@EstudioAgape" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a><a href="https://www.facebook.com/EstudioAgapeES" aria-label="Facebook"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a><a href="https://www.instagram.com/estudioagape.es/" aria-label="Instagram"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a></nav></footer>
 <template id="play"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M10 7.5v9l7-4.5z" fill="currentColor"/></svg></template>
 <script type="application/json" id="data">[{"lesson":2,"title":"El ABC de las Profecías Apocalípticas (Dan. 2 y 7)","series":"Grandes Profecías Apocalípticas","quarter":"Primer trimestre 2027","qn":1,"year":2027,"start":"2027-01-03","dates":"3–8 de enero de 2027","memory_ref":"Dan. 7:27","highlight":"ABC","days":[{"title":"Dos Visiones Paralelas","ref":"Daniel 2:38","steps":["En Daniel 2, una estatua de oro, plata, bronce, hierro y barro. En Daniel 7, cuatro bestias que salen del mar.","El rey vio metales preciosos; desde el cielo, esos mismos imperios eran bestias que devoran. Dios repitió la historia como un padre que explica algo importante, para que no te quede duda.","Cuando escuches una noticia que te inquiete, haz una pausa. Di en voz baja: «Dios ya me contó cómo termina». Sigue con tu día, con la mente en paz."],"video":"v7Wb-2FnFEM","release":"2027-01-02T16:00"},{"title":"La Cuarta Bestia","ref":"Daniel 7:7","steps":["La cuarta bestia corresponde a las piernas de hierro de Daniel 2: Roma.","Lo que parecía más fuerte terminó siendo lo más frágil. Lo que hoy te asusta es real, y aun así cabe en la historia que Dios sostiene. Él ve los bordes de tu tormenta mejor que tú.","Piensa en la situación que parece más grande que tú. Cuando venga a tu mente, dile: «Tú ves el borde de esto». Sigue adelante, acompañado."],"video":"j9qsTpRITdo","release":"2027-01-03T16:00"},{"title":"El Cuerno Pequeño, Parte 1","ref":"Daniel 7:8","steps":["Entre los diez cuernos surge un cuerno pequeño que crece más que los demás.","El cuerno pequeño, siendo humano, quiso subir hasta el lugar de Dios. Jesús, siendo Dios, bajó hasta nuestro lugar. No necesitas gritar para que te escuche, ni hacerte grande para que te reciba.","Busca un momento de silencio, en el auto o caminando. Dile a Jesús: «Quiero escuchar tu voz». Deja que el silencio haga su parte."],"video":"FDaZuiISCZE","release":"2027-01-04T16:00"},{"title":"El Cuerno Pequeño, Parte 2","ref":"Daniel 7:25","steps":["El cuerno pequeño habla contra Dios, persigue a los fieles y pretende cambiar los tiempos y la ley.","El sábado nació antes del pecado, antes de una nación y de cualquier templo. Un día por semana en que Dios te dice: «Descansa. Yo sostengo el mundo». Lo que él bendijo sigue bendecido.","Cuando mires la hora en tu teléfono, recuerda que tu tiempo es un regalo. Dale gracias a Dios por una hora de este día. Piensa en el próximo sábado como una cita con él."],"video":"ZOwYfg4pSNc","release":"2027-01-05T16:00"},{"title":"La Primera Profecía Apocalíptica Acerca del Tiempo","ref":"Apocalipsis 12:6","steps":["«Tiempo, y tiempos, y medio tiempo» son tres años y medio: mil doscientos sesenta días.","El desierto es real: escasez, soledad y peligro. Aun allí, Dios ya preparó un lugar. Él llegó antes. Durante los siglos más oscuros, su pueblo nunca dejó de ser alimentado.","Antes de dormir, cuéntale a Dios en una frase cuál es tu desierto. Termina diciéndole: «Gracias porque ya preparaste un lugar para mí aquí». Descansa en que él cuenta los días."],"video":"bpzIPZ47Q90","release":"2027-01-06T16:00"},{"title":"El ABC de las Profecías Apocalípticas","ref":"Daniel 7:27","steps":["Dos visiones paralelas que cuentan la misma historia.","Los santos no conquistan el Reino ni lo ganan en una batalla: lo reciben como herencia. No necesitas abrirte paso a codazos. Dios ya decidió dártelo.","Repite estas palabras: «reino es reino eterno». Llévalas contigo mientras terminas tus tareas. Deja que te recuerden a quién perteneces."],"video":"j5ht-S76fdw","release":"2027-01-07T16:00"}],"key":"2027-1T-leccion-02","end":"2027-01-09","kb":372},{"lesson":1,"title":"La Interpretación de las Profecías Apocalípticas","series":"Grandes Profecías Apocalípticas","quarter":"Primer trimestre 2027","qn":1,"year":2027,"start":"2026-12-27","dates":"27 dic. 2026 – 1 ene. 2027","memory_ref":"Dan. 2:27-28","highlight":"Profecías","days":[{"title":"Resumen Histórico","ref":"Daniel 2:22","steps":["Nabucodonosor soñó con una estatua de oro, plata, bronce, hierro y barro. Dios le reveló a Daniel el misterio.","Dios no tenía obligación de explicarle el futuro a un rey pagano ni a cuatro jóvenes cautivos. Lo hizo porque quería ser conocido. Cada vez que revela algo, te invita a confiar en él.","Cuando algo te inquiete, dile a Dios: «Señor, esto está oscuro para mí, y tú lo ves claro». Hazlo en el carro, en una fila o caminando. Recuerda que una oración corta también llega a él."],"video":"byEjeYcXaqg","release":"2026-12-26T16:00"},{"title":"El Método de Interpretación Empleado por Jesús","ref":"Lucas 21:28","steps":["Antes de la cruz, los discípulos preguntaron cuál sería la señal de su venida.","Jesús anuncia lo que viene porque quiere que sus amigos sigan confiando cuando llegue. Un amigo te avisa porque le importa lo que te pase. Así habla Jesús.","Cuando una noticia te inquiete, levanta la cabeza por un momento y mira hacia arriba. Deja que ese gesto te recuerde que tu redención está cerca. Recuerda que redención quiere decir rescate: lo que viene termina en libertad."],"video":"l2yR6MNRiME","release":"2026-12-27T16:00"},{"title":"La Interpretación de los Símbolos","ref":"Daniel 7:16","steps":["Daniel vio cuatro bestias que subían del mar. Se acercó, preguntó y recibió respuesta: son cuatro reyes.","Dios se acerca a nuestra manera de pensar, usa imágenes que podemos recordar y responde cuando preguntamos. Jesús es la explicación más completa que Dios ha dado de sí mismo (Juan 1:18).","Mientras vas de un lugar a otro, hazle a Dios una pregunta que has guardado por mucho tiempo. Dísela con tus propias palabras, como hizo Daniel. Él recibe tus preguntas con la paciencia de un buen padre."],"video":"GuLdy8g0Zq4","release":"2026-12-28T16:00"},{"title":"La Opinión de Pablo Acerca de la Profecía","ref":"2 Tesalonicenses 2:16-17","steps":["Circulaban mensajes, incluso una carta falsa de Pablo, que anunciaban que el día del Señor estaba encima.","La batalla final está en las manos de Cristo, y él ya sabe cómo termina. La esperanza del creyente descansa en lo que Dios dio porque quiso.","Antes de reenviar un mensaje que despierta miedo, haz una pausa. Piensa en alguien que esté preocupado. Envíale otro tipo de mensaje: dile que estás orando por él y que Dios no lo ha soltado."],"video":"aX6YxAmn8yQ","release":"2026-12-29T16:00"},{"title":"La Interpretación Centrada en Cristo","ref":"Daniel 12:1","steps":["La última visión de Daniel llega a un tiempo de angustia como nunca hubo. Justo ahí aparece Miguel.","En el momento más difícil de la historia, Daniel ve a Cristo de pie, a favor de los suyos. Así te mira Jesús: como un abogado mira a quien defiende (1 Juan 2:1).","Antes de que termine el año, llama o escribe a alguien que haya estado de tu parte durante estos meses. Dale las gracias. Mientras lo haces, recuerda que Jesús también está de tu parte."],"video":"BmIWQozjgaw","release":"2026-12-30T16:00"},{"title":"La Interpretación de las Profecías Apocalípticas","ref":"Daniel 2:27-28","steps":["Esta semana vimos cómo la Biblia nos enseña a leer la profecía, de la estatua de Daniel a Cristo de pie a favor de su pueblo.","El Dios que conoce el final de la historia se acerca para acompañarte en el comienzo de este año. Tus propósitos ahora nacen desde un lugar distinto: ya eres conocido, acompañado y amado.","Antes de pensar en tus propósitos, repite: «Cristo en vosotros, la esperanza de gloria». Dilo en voz baja cuando empieces una tarea. Repítelo cuando una meta te pese, para recordar desde dónde empiezas."],"video":"imIbDXCmJP4","release":"2026-12-31T16:00"}],"key":"2027-1T-leccion-01","end":"2027-01-02","kb":375}]</script>
 <script>
