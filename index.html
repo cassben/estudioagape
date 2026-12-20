@@ -228,12 +228,12 @@ html[data-q="1"]{--accent:#831035;--key:#831035}html[data-q="2"]{--accent:#3c8c8
 <h2 id="what">¿Qué son los Puntos Ágape?</h2>
 <p class="intro">Un estudio bíblico breve y profundo, centrado en el amor de Dios. De domingo a viernes, una página al día te guía en tres pasos para entender el pasaje, llevarlo al corazón y ponerlo en práctica.</p>
 </div>
-<div id="example" hidden>
-<div class="sample-label"><label class="eyebrow" for="sample-day">En la guía</label><select id="sample-day" aria-label="Día de estudio"></select></div>
+<div id="example">
+<div class="sample-label" hidden><label class="eyebrow" for="sample-day">En la guía</label><select id="sample-day" aria-label="Día de estudio"></select></div>
 <div class="steps" role="group" aria-label="Tres pasos para estudiar">
-<button type="button" data-meaning="Lo que enseña el texto" aria-controls="example-text"><span class="eyebrow">01</span>Saber</button>
-<button type="button" data-meaning="Lo que toca el corazón" aria-controls="example-text"><span class="eyebrow">02</span>Sentir</button>
-<button type="button" data-meaning="Un paso para hoy" aria-controls="example-text"><span class="eyebrow">03</span>Hacer</button>
+<button type="button" data-meaning="Lo que enseña el texto" data-question="¿Qué me enseña este pasaje sobre Dios?" aria-controls="example-text"><span class="eyebrow">01</span>Saber</button>
+<button type="button" data-meaning="Lo que toca el corazón" data-question="¿Qué siento al descubrir cómo me ama Dios?" aria-controls="example-text"><span class="eyebrow">02</span>Sentir</button>
+<button type="button" data-meaning="Un paso para hoy" data-question="¿Cómo puedo mostrarle ese amor a alguien hoy?" aria-controls="example-text"><span class="eyebrow">03</span>Hacer</button>
 </div>
 <div id="example-text" aria-live="polite" aria-atomic="true">
 <p id="meaning"></p>
@@ -298,11 +298,11 @@ let selectedStep = 0;
 let studies;
 function reveal(index) {
   selectedStep = index;
-  const day = studies[sampleDay.selectedIndex];
+  const day = sampleDay.parentElement.hidden ? null : studies[sampleDay.selectedIndex];
   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
-  byId('meaning').textContent = buttons[index].dataset.meaning + ' · ' + day.ref;
+  byId('meaning').textContent = buttons[index].dataset.meaning + (day ? ' · ' + day.ref : '');
   const excerpt = document.createElement('span');
-  excerpt.textContent = day.steps[index];
+  excerpt.textContent = day ? day.steps[index] : buttons[index].dataset.question;
   byId('excerpt').replaceChildren(excerpt);
   excerpt.style.display = 'block';
   excerpt.className = 'reveal';
@@ -384,8 +384,8 @@ function display(now, hash) {
   byId('study').hidden = !days.children.length;
   appear([...document.querySelectorAll('#study>h2,#study>.series'), ...days.children]);
   const ready = studies.length && studies.every(day=>day.steps?.length === 3);
-  byId('example').hidden = !ready;
-  if(ready) reveal(0);
+  sampleDay.parentElement.hidden = !ready;
+  reveal(0);
   byId('feature').hidden = false;
 }
 let last;
